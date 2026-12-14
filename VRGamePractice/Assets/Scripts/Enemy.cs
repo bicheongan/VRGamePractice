@@ -5,6 +5,7 @@ using static UnityEngine.GraphicsBuffer;
 public class Enemy : MonoBehaviour, IDamageable
 {
     [SerializeField] private EnemyAsset _enemy;
+    [SerializeField] private ChaseTarget _target;
     [SerializeField] private float _maxHp;
     [SerializeField] private float _currentHp;
     [SerializeField] private float _attack;
@@ -15,6 +16,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private void Awake()
     {
         _enemyAnim = GetComponent<EnemyAnim>();
+        _target = GetComponentInParent<ChaseTarget>();
         Init(_enemy);
     }
 
@@ -36,6 +38,7 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             IsDead = true;
             _enemyAnim.DieAnim();
+            _target.MoveStop();
         }
     }
     public void Die()

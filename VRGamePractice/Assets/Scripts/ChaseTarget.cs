@@ -4,10 +4,10 @@ using UnityEngine.AI;
 public class ChaseTarget : MonoBehaviour
 {
     [SerializeField] private EnemyAnim _anim;
-    [SerializeField] private GameObject _point;
     public GameObject _player;
     private NavMeshAgent _agent;
     private bool isMove;
+    private bool isDead;
 
     private void Awake()
     {
@@ -41,5 +41,9 @@ public class ChaseTarget : MonoBehaviour
         _anim.AttackAnim(_agent.isStopped);
         _anim.MoveAnim(isMove);
     }
-
+    public void MoveStop()
+    {
+        _agent.isStopped = true;
+        isDead = true;
+    }
 }

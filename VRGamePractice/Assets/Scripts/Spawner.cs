@@ -10,9 +10,12 @@ public class Spawner : MonoBehaviour
     [SerializeField] private float _minX, _maxX;
     [SerializeField] private float _minY, _maxY;
 
-    private void Start()
+    public void SpawnStart()
     {
-        StartCoroutine(SpawnDelay());
+        if(GameManager.Instance._start == true) 
+        { 
+            StartCoroutine(SpawnDelay());
+        }
     }
     private void Spawn()
     {
