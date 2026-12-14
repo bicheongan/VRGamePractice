@@ -5,6 +5,7 @@ public class Spawner : MonoBehaviour
 {
     [SerializeField] private GameObject[] _enemyPrefab;
     [SerializeField] private GameObject _player;
+    [SerializeField] private GameObject _enemy;
     [SerializeField] private int _maxSpawnCount = 10;
     [SerializeField] private int _spawnCount = 0;
     [SerializeField] private float _minX, _maxX;
@@ -28,6 +29,12 @@ public class Spawner : MonoBehaviour
 
         ChaseTarget ToPlayer = enemy.GetComponent<ChaseTarget>();
         ToPlayer._player = _player;
+
+        Enemy enemys = enemy.GetComponent<Enemy>();
+
+        IDamageable damageable = _player.GetComponent<IDamageable>();
+
+        enemys.SetTarget(damageable);
     }
 
     private IEnumerator SpawnDelay()

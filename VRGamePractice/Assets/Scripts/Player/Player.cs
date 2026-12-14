@@ -1,16 +1,27 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IDamageable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]private float _maxHp;
+    [SerializeField] private float _hp;
+    [SerializeField] private GameObject _OverPanel;
+    private bool _isDead;
+    private void Awake()
     {
-        
+        _hp = _maxHp;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void TakeDamage(float damage)
     {
-        
+        if (_isDead) return;
+        if (_hp > 0)
+        {
+            _hp -= damage;
+        }
+        if (_hp < 0) 
+        {
+            Time.timeScale = 0f;
+            _OverPanel.SetActive(true);
+        }
     }
 }
