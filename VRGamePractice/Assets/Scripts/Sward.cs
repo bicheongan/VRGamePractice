@@ -13,12 +13,12 @@ public class Sward : MonoBehaviour
         {
             target.TakeDamage(_damage);
             _damagehit = true;
-            _effect.SetActive(true);
+            //_effect.SetActive(true);
         }
     }
     private void OnTriggerExit(Collider other) 
     {
         _damagehit = false;
-        _effect.SetActive(false);
+       // _effect.SetActive(false);
     }
 }
