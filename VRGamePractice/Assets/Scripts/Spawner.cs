@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] private GameObject _enemyPrefab;
+    [SerializeField] private GameObject[] _enemyPrefab;
     [SerializeField] private GameObject _player;
     [SerializeField] private int _maxSpawnCount = 10;
     [SerializeField] private int _spawnCount = 0;
@@ -18,9 +18,10 @@ public class Spawner : MonoBehaviour
     {
         float x = Random.Range(_minX, _maxX);
         float y = Random.Range(_minY, _maxY);
+        int RandomEnemy = Random.Range(0, _enemyPrefab.Length);
 
         Vector3 pos = new Vector3(x, 0 ,y);
-        GameObject enemy = Instantiate(_enemyPrefab, pos, Quaternion.identity);
+        GameObject enemy = Instantiate(_enemyPrefab[RandomEnemy], pos, Quaternion.identity);
 
         ChaseTarget ToPlayer = enemy.GetComponent<ChaseTarget>();
         ToPlayer._player = _player;

@@ -658,7 +658,7 @@ GameObject:
   - component: {fileID: 770914988}
   - component: {fileID: 770914987}
   m_Layer: 5
-  m_Name: RawImage
+  m_Name: MiniMap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1523,7 +1523,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 132ecad555f499b48910ab4ea5e76909, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  _enemyPrefab: {fileID: 1375576061666935526, guid: 0e7986c3cf00f404fb8271619ad9bec8, type: 3}
+  _enemyPrefab:
+  - {fileID: 1375576061666935526, guid: 0e7986c3cf00f404fb8271619ad9bec8, type: 3}
+  - {fileID: 1375576061666935526, guid: 023ecbb8263321a48b5921cf794f7fb4, type: 3}
   _player: {fileID: 787005811}
   _maxSpawnCount: 10
   _spawnCount: 0
