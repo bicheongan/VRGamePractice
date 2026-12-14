@@ -1525,6 +1525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   _enemyPrefab:
   - {fileID: 6526011109930543629, guid: 9569adea3f455b04c98de9fa290b017e, type: 3}
+  - {fileID: 6753617674297473082, guid: 6e59f3c3c736a3d4bb3fb6f39add6276, type: 3}
   _player: {fileID: 787005811}
   _maxSpawnCount: 10
   _spawnCount: 0

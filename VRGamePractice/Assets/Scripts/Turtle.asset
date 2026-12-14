@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fceb4b4d23f2aa419d9f1cbe2bffcea, type: 3}
-  m_Name: Test
+  m_Name: Turtle
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAsset
   _enemyPrefab: {fileID: 0}
   _maxHp: 100

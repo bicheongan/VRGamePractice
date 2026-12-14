@@ -8,7 +8,6 @@ public class ChaseTarget : MonoBehaviour
     public GameObject _player;
     private NavMeshAgent _agent;
     private bool isMove;
-    private bool isDead;
 
     private void Awake()
     {
@@ -42,10 +41,5 @@ public class ChaseTarget : MonoBehaviour
         _anim.AttackAnim(_agent.isStopped);
         _anim.MoveAnim(isMove);
     }
-    public void MoveStop()
-    {
-        _agent.isStopped = true;
-        isDead = true;
-        _point.SetActive(false);
-    }
+
 }
