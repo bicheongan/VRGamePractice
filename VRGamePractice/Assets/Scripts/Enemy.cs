@@ -42,13 +42,17 @@ public class Enemy : MonoBehaviour, IDamageable
             _toTarget.MoveStop();
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _target = other.GetComponent<IDamageable>();
+        }
+    }
     public void AttackPlayer() 
     {
         _target.TakeDamage(_attack);
-    }
-    public void SetTarget(IDamageable target)
-    {
-        _target = target;
+        Debug.Log("공격");
     }
     public void Die()
     {

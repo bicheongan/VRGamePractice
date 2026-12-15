@@ -29,12 +29,6 @@ public class Spawner : MonoBehaviour
 
         ChaseTarget ToPlayer = enemy.GetComponent<ChaseTarget>();
         ToPlayer._player = _player;
-
-        Enemy enemys = enemy.GetComponent<Enemy>();
-
-        IDamageable damageable = _player.GetComponent<IDamageable>();
-
-        enemys.SetTarget(damageable);
     }
 
     private IEnumerator SpawnDelay()
