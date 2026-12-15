@@ -1,10 +1,14 @@
 using UnityEngine;
+using static UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics.HapticsUtility;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class Sward : MonoBehaviour
 {
     [SerializeField] private float _damage;
     [SerializeField] private LayerMask _enemy;
+    [SerializeField] private GameObject _effectpos;
     [SerializeField] private GameObject _effect;
+    private GameObject eff;
 
     private bool _damagehit;
 
@@ -17,7 +21,7 @@ public class Sward : MonoBehaviour
             {
                 target.TakeDamage(_damage);
                 _damagehit = true;
-                //_effect.SetActive(true);
+                eff = Instantiate(_effect, _effectpos.transform.position, Quaternion.identity);
             }
         }
     }
@@ -26,7 +30,7 @@ public class Sward : MonoBehaviour
         if ((_enemy.value & (1 << other.gameObject.layer)) != 0)
         {
             _damagehit = false;
-            // _effect.SetActive(false);
+            Destroy(eff);
         }
     }
 }
