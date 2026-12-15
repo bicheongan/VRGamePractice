@@ -18,10 +18,9 @@ public class Player : MonoBehaviour, IDamageable
         {
             _hp -= damage;
         }
-        if (_hp < 0) 
+        if (_hp <= 0) 
         {
-            Time.timeScale = 0f;
-            _OverPanel.SetActive(true);
+            GameManager.Instance.GameOver();
         }
     }
 }

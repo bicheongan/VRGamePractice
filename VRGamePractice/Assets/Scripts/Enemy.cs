@@ -56,6 +56,17 @@ public class Enemy : MonoBehaviour, IDamageable
     }
     public void Die()
     {
+        GameManager.Instance._enemyCount--;
+        AllDeadCheck();
+
         Destroy(gameObject);
+    }
+    private void AllDeadCheck()
+    {
+        if(GameManager.Instance._enemyCount <= 0)
+        {
+            Debug.Log("모든 적 사망!");
+            GameManager.Instance.GameWin();
+        }
     }
 }
